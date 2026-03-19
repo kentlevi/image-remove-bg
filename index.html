@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Remove image backgrounds directly in the browser, preview the result, and download a transparent PNG."
+    />
+    <title>Image Remove BG</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <div class="layout-grid">
+        <section class="hero-panel">
+          <p class="eyebrow">Browser Background Removal</p>
+          <h1>Image Remove BG</h1>
+          <p class="hero-copy">
+            Remove backgrounds locally in the browser, compare the result side by side, and
+            download a transparent PNG when processing is done.
+          </p>
+            <div class="hero-actions">
+              <label class="button button-primary" for="image-input">Choose Image</label>
+              <button class="button button-secondary" id="clear-button" type="button">Clear</button>
+            </div>
+            <input id="image-input" type="file" accept="image/*" hidden />
+          </section>
+
+        <article class="panel preview-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Original</p>
+            <h2>Source Image</h2>
+          </div>
+          <button class="preview-frame preview-frame-original preview-dropzone" id="original-frame" type="button">
+            <div class="empty-state empty-state-upload">
+              <span class="dropzone-icon">+</span>
+              <span class="dropzone-title">Drop an image here</span>
+              <span class="dropzone-copy">Or click to browse a JPG, PNG, or WebP file.</span>
+            </div>
+            <div class="preview-overlay">
+              <span class="dropzone-icon">+</span>
+              <span class="dropzone-title">Drop an image here</span>
+              <span class="dropzone-copy">Or click to replace the current image.</span>
+            </div>
+            <img id="original-preview" alt="Original upload preview" hidden />
+          </button>
+          <div class="control-stack preview-controls">
+            <label class="toggle">
+              <input id="feather-toggle" type="checkbox" checked />
+              <span>Feather edges for smoother output</span>
+            </label>
+
+            <label class="toggle">
+              <input id="alpha-toggle" type="checkbox" checked />
+              <span>Keep transparent output background</span>
+            </label>
+          </div>
+          <dl class="session-stats session-stats-inline">
+            <div>
+              <dt>Input</dt>
+              <dd id="input-meta">No file selected</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="panel preview-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Result</p>
+            <h2>Background Removed</h2>
+          </div>
+          <div class="preview-frame preview-frame-checker" id="result-frame">
+            <p class="empty-state">The transparent PNG result will appear here.</p>
+            <img id="result-preview" alt="Background removed preview" hidden />
+            <div class="processing-state" id="processing-state" hidden>Processing...</div>
+            <div class="status-box status-tooltip" id="status-box" data-state="idle" hidden></div>
+          </div>
+          <dl class="session-stats session-stats-inline">
+            <div>
+              <dt>Output</dt>
+              <dd id="output-meta">Waiting for result</dd>
+            </div>
+          </dl>
+          <div class="download-bar">
+            <button class="button button-primary" id="download-button" type="button" disabled>
+              Download PNG
+            </button>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
+  </html>
